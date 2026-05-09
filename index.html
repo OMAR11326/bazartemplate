@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bazar de Samira's — Artisanat Égyptien & Créations Faites Main</title>
+<meta name="description" content="Découvrez Bazar de Samira's — bijoux artisanaux, accessoires faits main et ateliers créatifs inspirés de l'Égypte ancienne. Un univers bohème, luxueux et authentique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* ─────────────────────────────────────────
+   CSS VARIABLES & RESET
+───────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream:       #FAF6EF;
+  --sand:        #E8D5B0;
+  --gold:        #C9A85C;
+  --gold-light:  #E2C67A;
+  --gold-dark:   #9C7A3C;
+  --brown:       #6B4C2A;
+  --brown-dark:  #3D2B1A;
+  --terracotta:  #C07A5A;
+  --blush:       #E8C4A8;
+  --ivory:       #FDF9F3;
+  --charcoal:    #2C2416;
+  --text:        #3A2D1E;
+  --text-muted:  #8B7355;
+  --border:      rgba(201,168,92,0.25);
+
+  --font-display: 'Cinzel', serif;
+  --font-serif:   'Cormorant Garamond', serif;
+  --font-body:    'Jost', sans-serif;
+  --font-arabic:  'Amiri', serif;
+
+  --radius:     4px;
+  --shadow-sm:  0 2px 12px rgba(60,30,10,0.08);
+  --shadow-md:  0 8px 32px rgba(60,30,10,0.12);
+  --shadow-lg:  0 20px 60px rgba(60,30,10,0.18);
+  --trans:      0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body[dir="rtl"] { font-family: var(--font-arabic); }
+
+img { display: block; width: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+/* ─────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ─────────────────────────────────────────
+   EGYPTIAN ORNAMENT SVG PATTERN
+───────────────────────────────────────── */
+.pattern-overlay {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 5 L50 20 L65 15 L60 30 L75 40 L60 50 L65 65 L50 60 L40 75 L30 60 L15 65 L20 50 L5 40 L20 30 L15 15 L30 20 Z' fill='none' stroke='rgba(201,168,92,0.08)' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='6' fill='none' stroke='rgba(201,168,92,0.06)' stroke-width='1'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────
+   FLOATING WHATSAPP
+───────────────────────────────────────── */
+.whatsapp-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  width: 58px; height: 58px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: var(--trans);
+  animation: pulse-wa 2.5s infinite;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+.whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+@keyframes pulse-wa {
+  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 4px 30px rgba(37,211,102,0.6); }
+}
+
+/* ─────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: var(--trans);
+  background: transparent;
+}
+#navbar.scrolled {
+  background: rgba(250,246,239,0.96);
+  backdrop-filter: blur(12px);
+  padding: 14px 48px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-logo {
+  display: flex; flex-direction: column; align-items: center;
+}
+.nav-logo .name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.nav-logo .tagline {
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex; gap: 36px; align-items: center;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text);
+  position: relative;
+  padding-bottom: 2px;
+  transition: color var(--trans);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width var(--trans);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-actions {
+  display: flex; align-items: center; gap: 20px;
+}
+
+.lang-switcher {
+  display: flex; gap: 8px; align-items: center;
+}
+.lang-btn {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition: var(--trans);
+  text-transform: uppercase;
+}
+.lang-btn.active, .lang-btn:hover {
+  color: var(--gold);
+  border-color: var(--border);
+  background: rgba(201,168,92,0.06);
+}
+
+.nav-icon-btn {
+  position: relative;
+  color: var(--text);
+  transition: color var(--trans);
+}
+.nav-icon-btn:hover { color: var(--gold); }
+.nav-icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.cart-badge {
+  position: absolute; top: -6px; right: -6px;
+  width: 18px; height: 18px;
+  background: var(--gold);
+  border-radius: 50%;
+  font-size: 0.6rem;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-weight: 500;
+}
+
+.nav-mobile-toggle {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+}
+.nav-mobile-toggle span {
+  width: 24px; height: 1.5px;
+  background: var(--text);
+  transition: var(--trans);
+  display: block;
+}
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(160deg, rgba(60,30,10,0.55) 0%, rgba(90,60,20,0.35) 50%, rgba(30,15,5,0.6) 100%),
+    url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=1800&q=80') center/cover no-repeat;
+  transform-origin: center;
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+.hero-ornament {
+  position: absolute;
+  border: 1px solid rgba(201,168,92,0.3);
+  border-radius: 50%;
+  animation: rotateSlow 30s linear infinite;
+}
+.hero-ornament-1 { width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.hero-ornament-2 { width: 380px; height: 380px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-direction: reverse; }
+@keyframes rotateSlow { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 0 24px;
+  animation: heroFadeUp 1.2s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+}
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--gold-light);
+  opacity: 0.6;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 400;
+  color: #FAF6EF;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: rgba(250,246,239,0.8);
+  font-style: italic;
+  margin-bottom: 40px;
+  letter-spacing: 0.05em;
+}
+
+.hero-cta {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: white;
+  padding: 14px 36px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--trans);
+  box-shadow: 0 4px 20px rgba(201,168,92,0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,168,92,0.5);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+}
+
+.btn-outline {
+  border: 1px solid rgba(250,246,239,0.6);
+  color: #FAF6EF;
+  padding: 14px 36px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--trans);
+  backdrop-filter: blur(4px);
+}
+.btn-outline:hover {
+  background: rgba(250,246,239,0.1);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(250,246,239,0.6);
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  animation: bobUp 2s ease-in-out infinite;
+  z-index: 2;
+}
+.hero-scroll::after {
+  content: '';
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, rgba(250,246,239,0.6), transparent);
+}
+@keyframes bobUp {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ─────────────────────────────────────────
+   SECTION COMMONS
+───────────────────────────────────────── */
+section { position: relative; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+.container-narrow { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin-bottom: 16px;
+}
+.section-eyebrow::before, .section-eyebrow::after {
+  content: '◆';
+  font-size: 0.5rem;
+  opacity: 0.6;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--brown-dark);
+}
+.section-title em { font-style: italic; color: var(--gold-dark); }
+.section-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-top: 14px;
+  max-width: 560px;
+  margin-left: auto; margin-right: auto;
+}
+
+/* ─────────────────────────────────────────
+   ANNOUNCEMENT BAR
+───────────────────────────────────────── */
+.announcement-bar {
+  background: linear-gradient(90deg, var(--brown-dark), var(--brown), var(--brown-dark));
+  color: var(--sand);
+  text-align: center;
+  padding: 10px 20px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+}
+.announcement-bar .divider { color: var(--gold); }
+
+/* Push navbar below announcement */
+#navbar { top: 36px; }
+
+/* ─────────────────────────────────────────
+   COLLECTIONS
+───────────────────────────────────────── */
+#collections {
+  padding: 120px 0;
+  background: var(--ivory);
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+
+.collection-card {
+  position: relative; overflow: hidden;
+  border-radius: 2px;
+  cursor: pointer;
+  group: true;
+}
+
+.collection-card:nth-child(1) { grid-row: 1 / 3; }
+.collection-card:nth-child(4) { grid-column: 2 / 4; }
+
+.collection-card-img {
+  width: 100%; height: 100%; min-height: 280px;
+  transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.collection-card:nth-child(1) .collection-card-img { min-height: 580px; }
+.collection-card:nth-child(4) .collection-card-img { min-height: 280px; }
+
+.collection-card:hover .collection-card-img { transform: scale(1.06); }
+
+.collection-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(30,15,5,0.1) 0%, rgba(30,15,5,0.55) 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end;
+  padding: 32px;
+  transition: var(--trans);
+}
+.collection-card:hover .collection-overlay {
+  background: linear-gradient(160deg, rgba(30,15,5,0.15) 0%, rgba(30,15,5,0.7) 100%);
+}
+
+.collection-label {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: white;
+  margin-bottom: 6px;
+}
+.collection-count {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+.collection-arrow {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,92,0.5);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 16px;
+  opacity: 0; transform: translateY(8px);
+  transition: var(--trans);
+}
+.collection-arrow svg { width: 14px; height: 14px; stroke: var(--gold-light); stroke-width: 2; fill: none; }
+.collection-card:hover .collection-arrow { opacity: 1; transform: translateY(0); }
+
+/* ─────────────────────────────────────────
+   SHOP PREVIEW / PRODUCTS
+───────────────────────────────────────── */
+#shop {
+  padding: 120px 0;
+  background: var(--cream);
+}
+
+.shop-filters {
+  display: flex; align-items: center; gap: 8px;
+  justify-content: center;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 8px 22px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: var(--trans);
+  background: transparent;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: white;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.product-card {
+  background: var(--ivory);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--trans);
+  cursor: pointer;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+.product-img-wrap {
+  position: relative; overflow: hidden;
+  aspect-ratio: 3/4;
+}
+.product-img-wrap img {
+  width: 100%; height: 100%;
+  transition: transform 0.7s ease;
+}
+.product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+.product-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--gold);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+.product-badge.new { background: var(--terracotta); }
+
+.product-actions {
+  position: absolute; top: 14px; right: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+  opacity: 0; transform: translateX(10px);
+  transition: var(--trans);
+}
+.product-card:hover .product-actions { opacity: 1; transform: translateX(0); }
+.product-action-btn {
+  width: 36px; height: 36px;
+  background: rgba(250,246,239,0.95);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--trans);
+}
+.product-action-btn:hover { background: var(--gold); }
+.product-action-btn:hover svg { stroke: white; }
+.product-action-btn svg { width: 15px; height: 15px; stroke: var(--text-muted); fill: none; stroke-width: 1.8; }
+
+.product-add-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(60,30,10,0.9), transparent);
+  padding: 20px 16px 16px;
+  transform: translateY(100%);
+  transition: var(--trans);
+}
+.product-card:hover .product-add-overlay { transform: translateY(0); }
+.product-add-btn {
+  width: 100%;
+  background: var(--gold);
+  color: white;
+  padding: 10px;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--trans);
+}
+.product-add-btn:hover { background: var(--gold-dark); }
+
+.product-info { padding: 18px 16px; }
+.product-category {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.product-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--brown-dark);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.product-name em { font-style: italic; }
+.product-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 8px; letter-spacing: 2px; }
+.product-price {
+  display: flex; align-items: baseline; gap: 8px;
+}
+.price-current {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--brown);
+}
+.price-old {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* ─────────────────────────────────────────
+   ABOUT PREVIEW
+───────────────────────────────────────── */
+#about {
+  padding: 120px 0;
+  background: var(--brown-dark);
+  overflow: hidden;
+  position: relative;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-images {
+  position: relative;
+}
+.about-img-main {
+  width: 75%;
+  aspect-ratio: 3/4;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative; z-index: 2;
+}
+.about-img-secondary {
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  overflow: hidden;
+  position: absolute;
+  bottom: -40px; right: 0;
+  border: 4px solid var(--brown-dark);
+  z-index: 3;
+}
+.about-gold-frame {
+  position: absolute;
+  top: -16px; left: -16px;
+  width: 75%; aspect-ratio: 3/4;
+  border: 1px solid rgba(201,168,92,0.3);
+  border-radius: 2px;
+  z-index: 1;
+}
+.about-years {
+  position: absolute;
+  top: 32px; right: 32px;
+  background: var(--gold);
+  color: white;
+  padding: 16px 20px;
+  text-align: center;
+  border-radius: 2px;
+  z-index: 4;
+}
+.about-years .num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  display: block;
+  line-height: 1;
+}
+.about-years .label {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.about-content { color: var(--sand); }
+.about-content .section-eyebrow { justify-content: flex-start; }
+.about-content .section-eyebrow::before { display: none; }
+
+.about-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+.about-title em { font-style: italic; color: var(--gold-light); }
+
+.about-text {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: rgba(232,213,176,0.85);
+  line-height: 1.9;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.about-stats {
+  display: flex; gap: 40px; margin: 32px 0;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--gold-light);
+  display: block;
+}
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: white;
+  padding: 14px 36px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--trans);
+  display: inline-block;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,168,92,0.4);
+}
+
+/* ─────────────────────────────────────────
+   WORKSHOPS
+───────────────────────────────────────── */
+#workshops {
+  padding: 120px 0;
+  background: var(--ivory);
+}
+
+.workshops-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.workshop-sticky {
+  position: sticky; top: 120px;
+}
+
+.workshop-main-img {
+  aspect-ratio: 4/5;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.workshop-quote {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--brown);
+  line-height: 1.6;
+  padding-left: 20px;
+  border-left: 2px solid var(--gold);
+}
+
+.workshop-cards { display: flex; flex-direction: column; gap: 20px; }
+
+.workshop-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  transition: var(--trans);
+  cursor: pointer;
+}
+.workshop-card:hover { box-shadow: var(--shadow-md); transform: translateX(6px); }
+
+.workshop-card-img {
+  width: 140px; min-width: 140px;
+  overflow: hidden;
+}
+.workshop-card-img img { height: 100%; }
+
+.workshop-card-body {
+  padding: 20px 22px;
+  flex: 1;
+}
+.workshop-tag {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.workshop-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--brown-dark);
+  margin-bottom: 8px;
+}
+.workshop-meta {
+  display: flex; gap: 16px; margin-bottom: 10px;
+}
+.workshop-meta-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.72rem; color: var(--text-muted);
+}
+.workshop-meta-item svg { width: 13px; height: 13px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+.workshop-price {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--gold-dark);
+}
+.workshop-btn {
+  background: var(--sand);
+  color: var(--brown-dark);
+  padding: 7px 16px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--trans);
+  display: inline-block;
+  margin-top: 10px;
+}
+.workshop-btn:hover { background: var(--gold); color: white; }
+
+/* ─────────────────────────────────────────
+   GALLERY
+───────────────────────────────────────── */
+#gallery {
+  padding: 120px 0;
+  background: var(--cream);
+}
+
+.gallery-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 48px;
+}
+.gallery-ig {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.gallery-ig svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 220px 220px;
+  gap: 10px;
+}
+.gallery-item {
+  overflow: hidden; border-radius: 2px;
+  cursor: pointer; position: relative;
+}
+.gallery-item:nth-child(1) { grid-column: 1/3; grid-row: 1/3; }
+.gallery-item:nth-child(4) { grid-column: 4/6; }
+.gallery-item:nth-child(5) { grid-column: 6/7; grid-row: 1/3; }
+.gallery-item:nth-child(7) { grid-column: 2/4; }
+
+.gallery-item img { height: 100%; transition: transform 0.7s ease; }
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item-overlay {
+  position: absolute; inset: 0;
+  background: rgba(60,30,10,0);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--trans);
+}
+.gallery-item:hover .gallery-item-overlay { background: rgba(60,30,10,0.35); }
+.gallery-item-overlay svg { width: 32px; height: 32px; stroke: white; fill: none; stroke-width: 1.5; opacity: 0; transition: var(--trans); }
+.gallery-item:hover .gallery-item-overlay svg { opacity: 1; }
+
+/* ─────────────────────────────────────────
+   TESTIMONIALS
+───────────────────────────────────────── */
+#testimonials {
+  padding: 120px 0;
+  background: linear-gradient(160deg, var(--brown-dark) 0%, #2A1A0A 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.testimonial-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,92,0.15);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  transition: var(--trans);
+}
+.testimonial-card:hover {
+  background: rgba(201,168,92,0.06);
+  border-color: rgba(201,168,92,0.3);
+}
+
+.testimonial-quote-icon {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+.testimonial-text {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--sand);
+  line-height: 1.85;
+  margin-bottom: 24px;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 12px;
+}
+.testimonial-avatar {
+  width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
+  border: 2px solid rgba(201,168,92,0.3);
+}
+.testimonial-name {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cream);
+  display: block;
+}
+.testimonial-location {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+.testimonial-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 12px; }
+
+/* ─────────────────────────────────────────
+   NEWSLETTER
+───────────────────────────────────────── */
+#newsletter {
+  padding: 100px 0;
+  background: var(--sand);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter-decoration {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 22rem;
+  color: rgba(107,76,42,0.04);
+  font-weight: 600;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.1em;
+}
+
+.newsletter-inner { position: relative; z-index: 2; }
+.newsletter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--brown-dark);
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+.newsletter-title em { font-style: italic; color: var(--gold-dark); }
+.newsletter-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--brown);
+  margin-bottom: 40px;
+}
+.newsletter-form {
+  display: flex; gap: 0; max-width: 480px; margin: 0 auto;
+  box-shadow: var(--shadow-md);
+}
+.newsletter-input {
+  flex: 1;
+  padding: 16px 22px;
+  border: 1px solid rgba(107,76,42,0.2);
+  border-right: none;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: white;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text);
+  outline: none;
+  transition: var(--trans);
+}
+.newsletter-input:focus { border-color: var(--gold); }
+.newsletter-input::placeholder { color: var(--text-muted); }
+.newsletter-btn {
+  padding: 16px 28px;
+  background: var(--brown-dark);
+  color: var(--sand);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  transition: var(--trans);
+}
+.newsletter-btn:hover { background: var(--gold-dark); color: white; }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer {
+  background: var(--charcoal);
+  color: var(--sand);
+  padding: 80px 0 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 56px;
+  margin-bottom: 56px;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.footer-brand-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.footer-desc {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: rgba(232,213,176,0.6);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.footer-socials {
+  display: flex; gap: 12px;
+}
+.footer-social-btn {
+  width: 38px; height: 38px;
+  border: 1px solid rgba(201,168,92,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: var(--trans);
+}
+.footer-social-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,92,0.08);
+}
+.footer-social-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: rgba(232,213,176,0.65);
+  transition: color var(--trans);
+  font-style: italic;
+}
+.footer-links a:hover { color: var(--gold-light); }
+
+.footer-contact-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  color: rgba(232,213,176,0.65);
+  font-style: italic;
+}
+.footer-contact-item svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 1.8; margin-top: 3px; flex-shrink: 0; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(201,168,92,0.12);
+  padding-top: 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-copy {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+.footer-bottom-links {
+  display: flex; gap: 24px;
+}
+.footer-bottom-links a {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  transition: color var(--trans);
+}
+.footer-bottom-links a:hover { color: var(--gold); }
+
+/* ─────────────────────────────────────────
+   PRODUCT DETAIL MODAL
+───────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: rgba(30,15,5,0.7);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+  background: var(--ivory);
+  border-radius: 4px;
+  max-width: 900px; width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  background: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+  z-index: 10;
+  transition: var(--trans);
+  font-size: 1.2rem; color: var(--text-muted);
+}
+.modal-close:hover { background: var(--gold); color: white; }
+
+.modal-gallery { position: relative; }
+.modal-gallery img { height: 100%; min-height: 480px; }
+.modal-gallery-thumbs {
+  display: flex; gap: 8px; padding: 12px;
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(30,15,5,0.6), transparent);
+}
+.modal-thumb {
+  width: 52px; height: 52px; border-radius: 2px; overflow: hidden;
+  cursor: pointer; border: 2px solid transparent;
+  transition: var(--trans);
+}
+.modal-thumb.active { border-color: var(--gold); }
+
+.modal-info { padding: 40px; }
+.modal-category {
+  font-family: var(--font-display);
+  font-size: 0.6rem; letter-spacing: 0.3em;
+  color: var(--gold); text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.modal-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 400;
+  color: var(--brown-dark); line-height: 1.2;
+  margin-bottom: 8px;
+}
+.modal-price {
+  font-family: var(--font-serif);
+  font-size: 1.5rem; color: var(--gold-dark);
+  margin-bottom: 20px;
+}
+.modal-desc {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem; color: var(--text-muted);
+  line-height: 1.8; margin-bottom: 24px;
+}
+.modal-features { margin-bottom: 28px; }
+.modal-feature {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.78rem; color: var(--text);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.modal-feature svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 2; flex-shrink: 0; }
+.modal-actions { display: flex; gap: 12px; }
+.modal-cart-btn {
+  flex: 1;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: white;
+  padding: 14px;
+  font-family: var(--font-display);
+  font-size: 0.65rem; letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--trans);
+}
+.modal-cart-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,92,0.4); }
+.modal-wish-btn {
+  width: 48px; height: 48px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted);
+  transition: var(--trans);
+}
+.modal-wish-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+.modal-wish-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+/* ─────────────────────────────────────────
+   CART DRAWER
+───────────────────────────────────────── */
+.cart-drawer {
+  position: fixed; top: 0; right: 0;
+  width: 400px; height: 100vh;
+  background: var(--ivory);
+  z-index: 9500;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+  box-shadow: -8px 0 40px rgba(60,30,10,0.15);
+  display: flex; flex-direction: column;
+}
+.cart-drawer.open { transform: translateX(0); }
+
+.cart-header {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-title {
+  font-family: var(--font-display);
+  font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--brown-dark);
+}
+.cart-close {
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); transition: var(--trans);
+}
+.cart-close:hover { color: var(--gold); }
+.cart-close svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+.cart-empty {
+  text-align: center; padding: 60px 0;
+  font-family: var(--font-serif); font-style: italic;
+  color: var(--text-muted); font-size: 1rem;
+}
+.cart-empty svg { width: 48px; height: 48px; stroke: var(--border); fill: none; stroke-width: 1.2; margin: 0 auto 16px; }
+
+.cart-item {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+}
+.cart-item-img {
+  width: 72px; height: 90px; border-radius: 2px; overflow: hidden; flex-shrink: 0;
+}
+.cart-item-info { flex: 1; }
+.cart-item-name {
+  font-family: var(--font-serif); font-size: 0.92rem;
+  color: var(--brown-dark); margin-bottom: 4px;
+}
+.cart-item-price {
+  font-family: var(--font-serif); font-size: 0.9rem;
+  color: var(--gold-dark);
+}
+.cart-item-remove { font-size: 0.65rem; color: var(--text-muted); cursor: pointer; margin-top: 4px; transition: color var(--trans); }
+.cart-item-remove:hover { color: var(--terracotta); }
+
+.cart-footer { padding: 20px 28px; border-top: 1px solid var(--border); }
+.cart-subtotal {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px;
+}
+.cart-subtotal-label {
+  font-family: var(--font-display); font-size: 0.65rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted);
+}
+.cart-subtotal-amount {
+  font-family: var(--font-serif); font-size: 1.2rem; color: var(--brown-dark);
+}
+.cart-checkout-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: white;
+  padding: 15px;
+  font-family: var(--font-display); font-size: 0.68rem;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--trans);
+  margin-bottom: 10px;
+}
+.cart-checkout-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,92,0.4); }
+.cart-payment-icons {
+  display: flex; justify-content: center; gap: 12px; margin-top: 12px;
+  font-size: 0.62rem; color: var(--text-muted); letter-spacing: 0.1em;
+}
+
+/* ─────────────────────────────────────────
+   OVERLAY BACKDROP
+───────────────────────────────────────── */
+.backdrop {
+  position: fixed; inset: 0; background: rgba(30,15,5,0.4);
+  backdrop-filter: blur(2px);
+  z-index: 9400;
+  display: none;
+}
+.backdrop.open { display: block; }
+
+/* ─────────────────────────────────────────
+   SCROLL ANIMATIONS
+───────────────────────────────────────── */
+.fade-up {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up:nth-child(2) { transition-delay: 0.1s; }
+.fade-up:nth-child(3) { transition-delay: 0.2s; }
+.fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+/* ─────────────────────────────────────────
+   TOAST NOTIFICATION
+───────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 100px; right: 28px; z-index: 9999;
+  background: var(--brown-dark);
+  color: var(--sand);
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+  border-left: 3px solid var(--gold);
+  transform: translateX(150%);
+  transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.toast.show { transform: translateX(0); }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .gallery-grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: auto; }
+  .gallery-item { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 1; }
+}
+
+@media (max-width: 900px) {
+  #navbar { padding: 16px 24px; }
+  #navbar.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  .nav-mobile-toggle { display: flex; }
+  .container { padding: 0 24px; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .collections-grid { grid-template-columns: 1fr 1fr; }
+  .collection-card:nth-child(1) { grid-row: auto; }
+  .collection-card:nth-child(4) { grid-column: auto; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-images { height: 400px; }
+  .workshops-layout { grid-template-columns: 1fr; }
+  .workshop-sticky { position: static; }
+  .testimonials-track { grid-template-columns: 1fr; }
+  .modal-box { grid-template-columns: 1fr; }
+  .modal-gallery img { min-height: 300px; }
+  .cart-drawer { width: 100%; }
+  .announcement-bar { font-size: 0.55rem; gap: 8px; }
+}
+
+@media (max-width: 600px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .hero-cta { flex-direction: column; align-items: center; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .newsletter-form { flex-direction: column; }
+  .newsletter-input { border-right: 1px solid rgba(107,76,42,0.2); border-radius: var(--radius) var(--radius) 0 0; }
+  .newsletter-btn { border-radius: 0 0 var(--radius) var(--radius); }
+  .about-stats { gap: 20px; }
+}
+
+/* ─────────────────────────────────────────
+   LANGUAGE TRANSITIONS
+───────────────────────────────────────── */
+[data-lang] { display: none; }
+[data-lang].active { display: block; }
+.inline-lang { display: none; }
+.inline-lang.active { display: inline; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  <span data-lang="fr" class="active">✦ Livraison gratuite à partir de 80€ <span class="divider">|</span> Ateliers créatifs disponibles <span class="divider">|</span> Paiement sécurisé Stripe & PayPal</span>
+  <span data-lang="en">✦ Free shipping from €80 <span class="divider">|</span> Creative workshops available <span class="divider">|</span> Secure Stripe & PayPal payment</span>
+  <span data-lang="ar" style="font-family: var(--font-arabic);">✦ شحن مجاني من 80€ <span class="divider">|</span> ورش إبداعية متاحة <span class="divider">|</span> دفع آمن</span>
+</div>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/33600000000" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- CART BACKDROP -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="name">Bazar de Samira's</span>
+    <span class="tagline">
+      <span data-lang="fr" class="inline-lang active">Artisanat Égyptien Fait Main</span>
+      <span data-lang="en" class="inline-lang">Egyptian Handmade Artisan</span>
+      <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">الحرف المصرية اليدوية</span>
+    </span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#collections" data-lang="fr" class="active">Collections</a><a href="#collections" data-lang="en">Collections</a><a href="#collections" data-lang="ar" style="font-family:var(--font-arabic)">المجموعات</a></li>
+    <li><a href="#shop" data-lang="fr" class="active">Boutique</a><a href="#shop" data-lang="en">Shop</a><a href="#shop" data-lang="ar" style="font-family:var(--font-arabic)">المتجر</a></li>
+    <li><a href="#workshops" data-lang="fr" class="active">Ateliers</a><a href="#workshops" data-lang="en">Workshops</a><a href="#workshops" data-lang="ar" style="font-family:var(--font-arabic)">ورش العمل</a></li>
+    <li><a href="#about" data-lang="fr" class="active">Notre Histoire</a><a href="#about" data-lang="en">Our Story</a><a href="#about" data-lang="ar" style="font-family:var(--font-arabic)">قصتنا</a></li>
+    <li><a href="#gallery" data-lang="fr" class="active">Galerie</a><a href="#gallery" data-lang="en">Gallery</a><a href="#gallery" data-lang="ar" style="font-family:var(--font-arabic)">معرض</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang-switch="fr">FR</button>
+      <button class="lang-btn" data-lang-switch="en">EN</button>
+      <button class="lang-btn" data-lang-switch="ar">عر</button>
+    </div>
+    <button class="nav-icon-btn" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-icon-btn" aria-label="Wishlist">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button class="nav-icon-btn" id="cart-toggle" aria-label="Cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-badge" id="cart-count">0</span>
+    </button>
+    <button class="nav-mobile-toggle" id="mobile-menu-toggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament hero-ornament-1"></div>
+  <div class="hero-ornament hero-ornament-2"></div>
+  <div class="pattern-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span data-lang="fr" class="inline-lang active">Artisanat Égyptien Authentique</span>
+      <span data-lang="en" class="inline-lang">Authentic Egyptian Artisan</span>
+      <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">الحرف المصرية الأصيلة</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-lang="fr" class="inline-lang active">Bazar de <em>Samira's</em></span>
+      <span data-lang="en" class="inline-lang">Bazar de <em>Samira's</em></span>
+      <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">بازار <em>سميرة</em></span>
+    </h1>
+    <p class="hero-subtitle">
+      <span data-lang="fr" class="inline-lang active">Bijoux & Accessoires Faits Main, Inspirés de l'Égypte Ancienne</span>
+      <span data-lang="en" class="inline-lang">Handmade Jewelry & Accessories, Inspired by Ancient Egypt</span>
+      <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">مجوهرات وإكسسوارات يدوية الصنع، مستوحاة من مصر القديمة</span>
+    </p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn-primary">
+        <span data-lang="fr" class="inline-lang active">Explorer la Boutique</span>
+        <span data-lang="en" class="inline-lang">Shop Collection</span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">تسوق الآن</span>
+      </a>
+      <a href="#workshops" class="btn-outline">
+        <span data-lang="fr" class="inline-lang active">Rejoindre les Ateliers</span>
+        <span data-lang="en" class="inline-lang">Join Workshops</span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">انضم للورش</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span data-lang="fr" class="inline-lang active">Découvrir</span>
+    <span data-lang="en" class="inline-lang">Discover</span>
+  </div>
+</section>
+
+<!-- ─── COLLECTIONS ─── -->
+<section id="collections">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">
+        <span data-lang="fr" class="inline-lang active">Nos Collections</span>
+        <span data-lang="en" class="inline-lang">Our Collections</span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">مجموعاتنا</span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="fr" class="inline-lang active">Chaque Pièce Raconte <em>une Histoire</em></span>
+        <span data-lang="en" class="inline-lang">Every Piece Tells <em>a Story</em></span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">كل قطعة تحكي <em>حكاية</em></span>
+      </h2>
+    </div>
+    <div class="collections-grid fade-up">
+      <div class="collection-card" onclick="filterProducts('bijoux')">
+        <img class="collection-card-img" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" alt="Bijoux">
+        <div class="collection-overlay">
+          <div class="collection-label">
+            <span data-lang="fr" class="inline-lang active">Bijoux & Parures</span>
+            <span data-lang="en" class="inline-lang">Jewelry & Sets</span>
+          </div>
+          <div class="collection-count">42 créations</div>
+          <div class="collection-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+      </div>
+      <div class="collection-card" onclick="filterProducts('bracelets')">
+        <img class="collection-card-img" src="https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=600&q=80" alt="Bracelets">
+        <div class="collection-overlay">
+          <div class="collection-label">
+            <span data-lang="fr" class="inline-lang active">Bracelets</span>
+            <span data-lang="en" class="inline-lang">Bracelets</span>
+          </div>
+          <div class="collection-count">28 créations</div>
+          <div class="collection-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+      </div>
+      <div class="collection-card" onclick="filterProducts('sacs')">
+        <img class="collection-card-img" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80" alt="Sacs">
+        <div class="collection-overlay">
+          <div class="collection-label">
+            <span data-lang="fr" class="inline-lang active">Sacs Artisanaux</span>
+            <span data-lang="en" class="inline-lang">Artisan Bags</span>
+          </div>
+          <div class="collection-count">16 créations</div>
+          <div class="collection-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+      </div>
+      <div class="collection-card" onclick="filterProducts('colliers')">
+        <img class="collection-card-img" src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=600&q=80" alt="Colliers">
+        <div class="collection-overlay">
+          <div class="collection-label">
+            <span data-lang="fr" class="inline-lang active">Colliers & Pendentifs</span>
+            <span data-lang="en" class="inline-lang">Necklaces & Pendants</span>
+          </div>
+          <div class="collection-count">35 créations</div>
+          <div class="collection-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+      </div>
+      <div class="collection-card" onclick="filterProducts('decoration')">
+        <img class="collection-card-img" src="https://images.unsplash.com/photo-1614851099511-773084f6911d?w=600&q=80" alt="Décoration">
+        <div class="collection-overlay">
+          <div class="collection-label">
+            <span data-lang="fr" class="inline-lang active">Décoration Orientale</span>
+            <span data-lang="en" class="inline-lang">Oriental Decor</span>
+          </div>
+          <div class="collection-count">22 créations</div>
+          <div class="collection-arrow"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SHOP ─── -->
+<section id="shop">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">
+        <span data-lang="fr" class="inline-lang active">La Boutique</span>
+        <span data-lang="en" class="inline-lang">The Shop</span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">المتجر</span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="fr" class="inline-lang active">Créations <em>Faites Main</em></span>
+        <span data-lang="en" class="inline-lang"><em>Handmade</em> Creations</span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">إبداعات <em>يدوية</em></span>
+      </h2>
+    </div>
+
+    <div class="shop-filters fade-up" id="shop-filters">
+      <button class="filter-btn active" data-filter="all">
+        <span data-lang="fr" class="inline-lang active">Tout</span>
+        <span data-lang="en" class="inline-lang">All</span>
+      </button>
+      <button class="filter-btn" data-filter="bijoux">Bijoux</button>
+      <button class="filter-btn" data-filter="bracelets">Bracelets</button>
+      <button class="filter-btn" data-filter="colliers">
+        <span data-lang="fr" class="inline-lang active">Colliers</span>
+        <span data-lang="en" class="inline-lang">Necklaces</span>
+      </button>
+      <button class="filter-btn" data-filter="sacs">
+        <span data-lang="fr" class="inline-lang active">Sacs</span>
+        <span data-lang="en" class="inline-lang">Bags</span>
+      </button>
+      <button class="filter-btn" data-filter="decoration">
+        <span data-lang="fr" class="inline-lang active">Décoration</span>
+        <span data-lang="en" class="inline-lang">Decor</span>
+      </button>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Products injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="pattern-overlay"></div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images fade-up">
+        <div class="about-gold-frame"></div>
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=600&q=80" alt="Samira artisan">
+        </div>
+        <div class="about-img-secondary">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80" alt="Workshop">
+        </div>
+        <div class="about-years">
+          <span class="num">12</span>
+          <span class="label">
+            <span data-lang="fr" class="inline-lang active">Années<br>d'Art</span>
+            <span data-lang="en" class="inline-lang">Years<br>of Art</span>
+          </span>
+        </div>
+      </div>
+      <div class="about-content fade-up">
+        <div class="section-eyebrow" style="justify-content:flex-start">
+          <span data-lang="fr" class="inline-lang active">Notre Histoire</span>
+          <span data-lang="en" class="inline-lang">Our Story</span>
+          <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">قصتنا</span>
+        </div>
+        <h2 class="about-title">
+          <span data-lang="fr" class="inline-lang active">L'Art du Caire<br><em>dans chaque fil</em></span>
+          <span data-lang="en" class="inline-lang">The Art of Cairo<br><em>in every thread</em></span>
+          <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">فن القاهرة<br><em>في كل خيط</em></span>
+        </h2>
+        <p class="about-text" data-lang="fr" style="display:block">
+          Née au Caire, Samira a grandi entre les souks parfumés de Khan el-Khalili et les motifs dorés des temples anciens. Ses mains ont appris à tisser, à nouer, à créer — transformant des matières brutes en œuvres d'art portables.
+        </p>
+        <p class="about-text" data-lang="en">
+          Born in Cairo, Samira grew up between the fragrant souks of Khan el-Khalili and the golden patterns of ancient temples. Her hands learned to weave, to knot, to create — transforming raw materials into wearable works of art.
+        </p>
+        <p class="about-text" data-lang="ar" style="font-family:var(--font-arabic);direction:rtl">
+          وُلدت في القاهرة، نشأت سميرة بين أسواق خان الخليلي العطرة والنقوش الذهبية للمعابد القديمة. تعلمت يداها النسج والتشابك والإبداع.
+        </p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">
+              <span data-lang="fr" class="inline-lang active">Créations</span>
+              <span data-lang="en" class="inline-lang">Creations</span>
+            </span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">200+</span>
+            <span class="stat-label">
+              <span data-lang="fr" class="inline-lang active">Élèves</span>
+              <span data-lang="en" class="inline-lang">Students</span>
+            </span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">98%</span>
+            <span class="stat-label">
+              <span data-lang="fr" class="inline-lang active">Satisfaits</span>
+              <span data-lang="en" class="inline-lang">Satisfied</span>
+            </span>
+          </div>
+        </div>
+        <a href="#about" class="btn-gold">
+          <span data-lang="fr" class="inline-lang active">Découvrir mon univers</span>
+          <span data-lang="en" class="inline-lang">Discover my universe</span>
+          <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">اكتشف عالمي</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WORKSHOPS ─── -->
+<section id="workshops">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">
+        <span data-lang="fr" class="inline-lang active">Ateliers Créatifs</span>
+        <span data-lang="en" class="inline-lang">Creative Workshops</span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">ورش إبداعية</span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="fr" class="inline-lang active">Apprenez l'Art de <em>Créer</em></span>
+        <span data-lang="en" class="inline-lang">Learn the Art of <em>Creating</em></span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">تعلم فن <em>الإبداع</em></span>
+      </h2>
+      <p class="section-subtitle">
+        <span data-lang="fr" class="inline-lang active">Des ateliers en présentiel pour découvrir les techniques artisanales égyptiennes</span>
+        <span data-lang="en" class="inline-lang">In-person workshops to discover Egyptian artisan techniques</span>
+      </p>
+    </div>
+    <div class="workshops-layout">
+      <div class="workshop-sticky fade-up">
+        <div class="workshop-main-img">
+          <img src="https://images.unsplash.com/photo-1558171813-0b5a715aafe1?w=700&q=80" alt="Workshop">
+        </div>
+        <blockquote class="workshop-quote">
+          <span data-lang="fr" class="inline-lang active">"Chaque atelier est une invitation à voyager au cœur de l'Égypte ancienne, les mains dans la matière."</span>
+          <span data-lang="en" class="inline-lang">"Each workshop is an invitation to travel to the heart of ancient Egypt, hands in the material."</span>
+        </blockquote>
+      </div>
+      <div class="workshop-cards fade-up">
+
+        <div class="workshop-card">
+          <div class="workshop-card-img">
+            <img src="https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=400&q=80" alt="Bracelet workshop">
+          </div>
+          <div class="workshop-card-body">
+            <div class="workshop-tag">
+              <span data-lang="fr" class="inline-lang active">Débutant · 3h</span>
+              <span data-lang="en" class="inline-lang">Beginner · 3h</span>
+            </div>
+            <div class="workshop-name">
+              <span data-lang="fr" class="inline-lang active">Bracelets Égyptiens en Perles</span>
+              <span data-lang="en" class="inline-lang">Egyptian Beaded Bracelets</span>
+            </div>
+            <div class="workshop-meta">
+              <div class="workshop-meta-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>15 Juin 2025 · 14h-17h</span>
+              </div>
+              <div class="workshop-meta-item">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Max 8 personnes</span>
+              </div>
+            </div>
+            <div class="workshop-price">65€ <span style="font-size:0.75rem;color:var(--text-muted)">/ personne</span></div>
+            <a href="#workshops" class="workshop-btn">
+              <span data-lang="fr" class="inline-lang active">Réserver</span>
+              <span data-lang="en" class="inline-lang">Book Now</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="workshop-card">
+          <div class="workshop-card-img">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80" alt="Jewelry workshop">
+          </div>
+          <div class="workshop-card-body">
+            <div class="workshop-tag">
+              <span data-lang="fr" class="inline-lang active">Intermédiaire · 4h</span>
+              <span data-lang="en" class="inline-lang">Intermediate · 4h</span>
+            </div>
+            <div class="workshop-name">
+              <span data-lang="fr" class="inline-lang active">Colliers Marocains & Dorures</span>
+              <span data-lang="en" class="inline-lang">Moroccan Necklaces & Gilding</span>
+            </div>
+            <div class="workshop-meta">
+              <div class="workshop-meta-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>22 Juin 2025 · 10h-14h</span>
+              </div>
+              <div class="workshop-meta-item">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <span>Max 6 personnes</span>
+              </div>
+            </div>
+            <div class="workshop-price">95€ <span style="font-size:0.75rem;color:var(--text-muted)">/ personne</span></div>
+            <a href="#workshops" class="workshop-btn">
+              <span data-lang="fr" class="inline-lang active">Réserver</span>
+              <span data-lang="en" class="inline-lang">Book Now</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="workshop-card">
+          <div class="workshop-card-img">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="Bag workshop">
+          </div>
+          <div class="workshop-card-body">
+            <div class="workshop-tag">
+              <span data-lang="fr" class="inline-lang active">Avancé · 6h</span>
+              <span data-lang="en" class="inline-lang">Advanced · 6h</span>
+            </div>
+            <div class="workshop-name">
+              <span data-lang="fr" class="inline-lang active">Sac Tissé Oriental — Journée</span>
+              <span data-lang="en" class="inline-lang">Oriental Woven Bag — Full Day</span>
+            </div>
+            <div class="workshop-meta">
+              <div class="workshop-meta-item">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>5 Juil 2025 · 10h-16h</span>
+              </div>
+              <div class="workshop-meta-item">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <span>Max 5 personnes</span>
+              </div>
+            </div>
+            <div class="workshop-price">145€ <span style="font-size:0.75rem;color:var(--text-muted)">/ personne</span></div>
+            <a href="#workshops" class="workshop-btn">
+              <span data-lang="fr" class="inline-lang active">Réserver</span>
+              <span data-lang="en" class="inline-lang">Book Now</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header fade-up">
+      <div class="section-header" style="margin-bottom:0;text-align:left">
+        <div class="section-eyebrow" style="justify-content:flex-start">
+          <span data-lang="fr" class="inline-lang active">Galerie & Inspiration</span>
+          <span data-lang="en" class="inline-lang">Gallery & Inspiration</span>
+        </div>
+        <h2 class="section-title">
+          <span data-lang="fr" class="inline-lang active">L'Atelier <em>en Images</em></span>
+          <span data-lang="en" class="inline-lang">The Workshop <em>in Images</em></span>
+        </h2>
+      </div>
+      <div class="gallery-ig">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @bazardesamiras
+      </div>
+    </div>
+    <div class="gallery-grid fade-up">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" alt="">
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=400&q=80" alt="">
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=400&q=80" alt="">
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1558171813-0b5a715aafe1?w=600&q=80" alt="">
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=400&q=80" alt="">
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80" alt="">
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1614851099511-773084f6911d?w=600&q=80" alt="">
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80" alt="">
+        <div class="gallery-item-overlay"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="pattern-overlay"></div>
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">
+        <span data-lang="fr" class="inline-lang active">Témoignages</span>
+        <span data-lang="en" class="inline-lang">Reviews</span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">تقييمات</span>
+      </div>
+      <h2 class="section-title" style="color:var(--cream)">
+        <span data-lang="fr" class="inline-lang active">Elles nous <em>font confiance</em></span>
+        <span data-lang="en" class="inline-lang">They <em>trust us</em></span>
+      </h2>
+    </div>
+    <div class="testimonials-track fade-up">
+      <div class="testimonial-card">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          <span data-lang="fr" class="inline-lang active">Un bracelet d'une beauté absolue. Samira m'a livré une pièce unique qui raconte une vraie histoire. Je ne passe pas une journée sans le porter.</span>
+          <span data-lang="en" class="inline-lang">A bracelet of absolute beauty. Samira delivered a unique piece that tells a real story. I don't go a day without wearing it.</span>
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5ab?w=100&q=80" alt="">
+          </div>
+          <div>
+            <span class="testimonial-name">Léa M.</span>
+            <span class="testimonial-location">Paris, France</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          <span data-lang="fr" class="inline-lang active">L'atelier colliers était une expérience magique. Samira transmet sa passion avec une générosité rare. Je suis repartie avec une création dont je suis si fière.</span>
+          <span data-lang="en" class="inline-lang">The necklace workshop was a magical experience. Samira shares her passion with rare generosity. I left with a creation I'm so proud of.</span>
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="">
+          </div>
+          <div>
+            <span class="testimonial-name">Nadia K.</span>
+            <span class="testimonial-location">Lyon, France</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          <span data-lang="fr" class="inline-lang active">J'ai offert un collier personnalisé à ma mère pour son anniversaire. Elle a pleuré de joie. La qualité artisanale est exceptionnelle, on sent l'amour dans chaque détail.</span>
+          <span data-lang="en" class="inline-lang">I gifted a personalized necklace to my mother for her birthday. She cried with joy. The craftsmanship is exceptional — you feel the love in every detail.</span>
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">
+            <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=100&q=80" alt="">
+          </div>
+          <div>
+            <span class="testimonial-name">Sara B.</span>
+            <span class="testimonial-location">Marseille, France</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEWSLETTER ─── -->
+<section id="newsletter">
+  <div class="newsletter-decoration">✦</div>
+  <div class="container">
+    <div class="newsletter-inner fade-up">
+      <h2 class="newsletter-title">
+        <span data-lang="fr" class="inline-lang active">Rejoignez l'<em>Univers</em> de Samira's</span>
+        <span data-lang="en" class="inline-lang">Join Samira's <em>Universe</em></span>
+        <span data-lang="ar" class="inline-lang" style="font-family:var(--font-arabic)">انضمي إلى عالم <em>سميرة</em></span>
+      </h2>
+      <p class="newsletter-subtitle">
+        <span data-lang="fr" class="inline-lang active">Nouvelles collections, dates d'ateliers & inspirations orientales — en avant-première</span>
+        <span data-lang="en" class="inline-lang">New collections, workshop dates & oriental inspirations — exclusive previews</span>
+      </p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" id="newsletter-email" placeholder="votre@email.com">
+        <button class="newsletter-btn" onclick="handleNewsletter()">
+          <span data-lang="fr" class="inline-lang active">S'abonner</span>
+          <span data-lang="en" class="inline-lang">Subscribe</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Bazar de Samira's</div>
+        <div class="footer-brand-tagline">
+          <span data-lang="fr" class="inline-lang active">L'Art Artisanal Égyptien</span>
+          <span data-lang="en" class="inline-lang">Egyptian Artisan Art</span>
+        </div>
+        <p class="footer-desc">
+          <span data-lang="fr" class="inline-lang active">Un univers de créations faites main, inspiré de l'Égypte ancienne, conçu avec amour et authenticité.</span>
+          <span data-lang="en" class="inline-lang">A universe of handmade creations, inspired by ancient Egypt, crafted with love and authenticity.</span>
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-btn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="footer-social-btn"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="footer-social-btn"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95C1 8.13 1 12 1 12s0 3.87.46 5.58a2.78 2.78 0 0 0 1.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.95C23 15.87 23 12 23 12s0-3.87-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+          <a href="https://wa.me/33600000000" class="footer-social-btn"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">
+          <span data-lang="fr" class="inline-lang active">Navigation</span>
+          <span data-lang="en" class="inline-lang">Navigation</span>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#shop">
+            <span data-lang="fr" class="inline-lang active">La Boutique</span>
+            <span data-lang="en" class="inline-lang">The Shop</span>
+          </a></li>
+          <li><a href="#collections">
+            <span data-lang="fr" class="inline-lang active">Collections</span>
+            <span data-lang="en" class="inline-lang">Collections</span>
+          </a></li>
+          <li><a href="#workshops">
+            <span data-lang="fr" class="inline-lang active">Ateliers Créatifs</span>
+            <span data-lang="en" class="inline-lang">Workshops</span>
+          </a></li>
+          <li><a href="#about">
+            <span data-lang="fr" class="inline-lang active">Notre Histoire</span>
+            <span data-lang="en" class="inline-lang">Our Story</span>
+          </a></li>
+          <li><a href="#gallery">
+            <span data-lang="fr" class="inline-lang active">Galerie</span>
+            <span data-lang="en" class="inline-lang">Gallery</span>
+          </a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">
+          <span data-lang="fr" class="inline-lang active">Service Client</span>
+          <span data-lang="en" class="inline-lang">Customer Service</span>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#">
+            <span data-lang="fr" class="inline-lang active">FAQ</span>
+            <span data-lang="en" class="inline-lang">FAQ</span>
+          </a></li>
+          <li><a href="#">
+            <span data-lang="fr" class="inline-lang active">Livraison & Retours</span>
+            <span data-lang="en" class="inline-lang">Shipping & Returns</span>
+          </a></li>
+          <li><a href="#">
+            <span data-lang="fr" class="inline-lang active">Personnalisation</span>
+            <span data-lang="en" class="inline-lang">Customization</span>
+          </a></li>
+          <li><a href="#">
+            <span data-lang="fr" class="inline-lang active">Entretien des Bijoux</span>
+            <span data-lang="en" class="inline-lang">Jewelry Care</span>
+          </a></li>
+          <li><a href="#">
+            <span data-lang="fr" class="inline-lang active">Contact</span>
+            <span data-lang="en" class="inline-lang">Contact</span>
+          </a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">
+          <span data-lang="fr" class="inline-lang active">Contact</span>
+          <span data-lang="en" class="inline-lang">Contact</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>12 Rue des Ateliers<br>75011 Paris, France</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.1a16 16 0 0 0 6.29 6.29l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+33 6 00 00 00 00</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>bonjour@bazardesamiras.com</span>
+        </div>
+        <div class="footer-contact-item" style="margin-top:16px">
+          <svg viewBox="0 0 24 24" style="stroke:var(--gold)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span style="font-size:0.8rem">
+            <span data-lang="fr" class="inline-lang active">Mar-Sam: 11h–19h</span>
+            <span data-lang="en" class="inline-lang">Tue-Sat: 11am–7pm</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Bazar de Samira's. 
+        <span data-lang="fr" class="inline-lang active">Tous droits réservés.</span>
+        <span data-lang="en" class="inline-lang">All rights reserved.</span>
+      </span>
+      <div class="footer-bottom-links">
+        <a href="#">
+          <span data-lang="fr" class="inline-lang active">Mentions légales</span>
+          <span data-lang="en" class="inline-lang">Legal</span>
+        </a>
+        <a href="#">
+          <span data-lang="fr" class="inline-lang active">Confidentialité</span>
+          <span data-lang="en" class="inline-lang">Privacy</span>
+        </a>
+        <a href="#">CGV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── PRODUCT MODAL ─── -->
+<div class="modal-overlay" id="product-modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div class="modal-gallery" id="modal-gallery">
+      <img id="modal-img" src="" alt="">
+      <div class="modal-gallery-thumbs" id="modal-thumbs"></div>
+    </div>
+    <div class="modal-info">
+      <div class="modal-category" id="modal-cat"></div>
+      <h3 class="modal-name" id="modal-name"></h3>
+      <div style="margin-bottom:12px">
+        <span style="color:var(--gold);font-size:0.85rem">★★★★★</span>
+        <span style="font-size:0.72rem;color:var(--text-muted);margin-left:6px">(24 avis)</span>
+      </div>
+      <div class="modal-price" id="modal-price"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-features" id="modal-features"></div>
+      <div class="modal-actions">
+        <button class="modal-cart-btn" id="modal-cart-btn">
+          <span data-lang="fr" class="inline-lang active">Ajouter au Panier</span>
+          <span data-lang="en" class="inline-lang">Add to Cart</span>
+        </button>
+        <button class="modal-wish-btn">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="cart-payment-icons" style="justify-content:flex-start;margin-top:16px">
+        <span>🔒</span>
+        <span style="color:var(--text-muted)">Stripe · PayPal · Apple Pay · Google Pay</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CART DRAWER ─── -->
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <span class="cart-title">
+      <span data-lang="fr" class="inline-lang active">Mon Panier</span>
+      <span data-lang="en" class="inline-lang">My Cart</span>
+    </span>
+    <button class="cart-close" id="cart-close">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p data-lang="fr" style="display:block">Votre panier est vide</p>
+      <p data-lang="en">Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">
+        <span data-lang="fr" class="inline-lang active">Sous-total</span>
+        <span data-lang="en" class="inline-lang">Subtotal</span>
+      </span>
+      <span class="cart-subtotal-amount" id="cart-total">0€</span>
+    </div>
+    <button class="cart-checkout-btn">
+      <span data-lang="fr" class="inline-lang active">Passer la Commande</span>
+      <span data-lang="en" class="inline-lang">Checkout</span>
+    </button>
+    <div class="cart-payment-icons">
+      <span>🔒 Paiement sécurisé</span>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────────────────
+  JAVASCRIPT
+────────────────────────── -->
+<script>
+/* ─── PRODUCTS DATA ─── */
+const products = [
+  { id:1, name:'Bracelet Isis Doré', nameEn:'Golden Isis Bracelet', cat:'bracelets', price:45, old:60, badge:'', img:'https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=500&q=80', imgs:['https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=600&q=80','https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80'], desc:'Un bracelet orné de perles dorées inspiré des déesses égyptiennes. Réalisé à la main avec des fils en or 24K.', descEn:'A bracelet adorned with golden beads inspired by Egyptian goddesses. Handmade with 24K gold threads.', features:['Perles dorées plaquées or','Fermoir magnétique','Emballage cadeau inclus','Livraison 3–5 jours'], stars:5 },
+  { id:2, name:'Collier Cléopâtre', nameEn:"Cleopatra's Necklace", cat:'colliers', price:89, old:null, badge:'new', img:'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=500&q=80', imgs:['https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=600&q=80'], desc:"Collier inspiré des parures royales de Cléopâtre, réalisé avec des pierres semi-précieuses et du fil d'or.", descEn:'Necklace inspired by royal Cleopatra adornments, made with semi-precious stones and gold wire.', features:['Pierres semi-précieuses','Chaîne en laiton doré','Longueur réglable','Artisanat unique'], stars:5 },
+  { id:3, name:'Sac Oasis Tressé', nameEn:'Woven Oasis Bag', cat:'sacs', price:125, old:160, badge:'', img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80', imgs:['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80'], desc:'Sac bohème tressé à la main avec des fibres naturelles teintes aux couleurs du désert égyptien.', descEn:'Handwoven bohemian bag made with natural fibers dyed in Egyptian desert colors.', features:['Fibres de rotin naturel','Teinture végétale','Doublure en coton','Poignées en cuir véritable'], stars:5 },
+  { id:4, name:'Boucles Ankh Royales', nameEn:'Royal Ankh Earrings', cat:'bijoux', price:38, old:null, badge:'new', img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80', imgs:['https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80'], desc:"Boucles d'oreilles en forme d'Ankh, symbole de vie en Égypte ancienne. En laiton doré à l'or fin.", descEn:'Ankh-shaped earrings, symbol of life in ancient Egypt. In gold-plated brass.', features:["Symbole Ankh égyptien","Laiton plaqué or fin","Système poussette","Hypoallergénique"], stars:4 },
+  { id:5, name:'Parure Nil Sacré', nameEn:'Sacred Nile Jewelry Set', cat:'bijoux', price:165, old:200, badge:'', img:'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=500&q=80', imgs:['https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&q=80'], desc:'Parure complète bague + bracelet + collier, inspirée des eaux sacrées du Nil. Pièce maîtresse artisanale.', descEn:'Complete ring + bracelet + necklace set, inspired by the sacred waters of the Nile. Artisan masterpiece.', features:['Ensemble 3 pièces assorti','Boîte coffret luxe','Certificat artisanal','Personnalisation possible'], stars:5 },
+  { id:6, name:'Bougie Pyramide', nameEn:'Pyramid Candle', cat:'decoration', price:28, old:null, badge:'', img:'https://images.unsplash.com/photo-1614851099511-773084f6911d?w=500&q=80', imgs:['https://images.unsplash.com/photo-1614851099511-773084f6911d?w=600&q=80'], desc:'Bougie artisanale en forme de pyramide, parfumée aux senteurs du Caire : oud, myrrhe et jasmin.', descEn:'Artisan pyramid-shaped candle, scented with Cairo fragrances: oud, myrrh, and jasmine.', features:['Cire de soja naturelle','Parfum oud & myrrhe','Mèche en coton bio','Durée: 45h'], stars:4 },
+  { id:7, name:'Bracelet Lotus Rose', nameEn:'Pink Lotus Bracelet', cat:'bracelets', price:52, old:65, badge:'', img:'https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=500&q=80', imgs:['https://images.unsplash.com/photo-1573408301185-9519f94816b5?w=600&q=80'], desc:'Bracelet délicat orné de motifs lotus, fleur sacrée des anciens Égyptiens. Perles en cristal rose et or.', descEn:'Delicate bracelet adorned with lotus motifs, sacred flower of ancient Egyptians. Pink crystal and gold beads.', features:['Cristaux Swarovski roses','Motif lotus sacré','Réglable','Fait à la main à Paris'], stars:5 },
+  { id:8, name:'Collier Scarabée', nameEn:'Scarab Necklace', cat:'colliers', price:72, old:null, badge:'new', img:'https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=500&q=80', imgs:['https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=600&q=80'], desc:"Collier pendentif scarabée, symbole de protection et de renaissance dans la mythologie égyptienne.", descEn:'Scarab pendant necklace, symbol of protection and rebirth in Egyptian mythology.', features:['Pendentif scarabée en laiton','Pierre malachite intégrée','Chaîne dorée 45cm','Signification gravée au dos'], stars:5 },
+];
+
+/* ─── CART STATE ─── */
+let cart = [];
+let currentLang = 'fr';
+
+/* ─── RENDER PRODUCTS ─── */
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('products-grid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card fade-up" onclick="openModal(${p.id})">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<div class="product-badge ${p.badge}">${p.badge === 'new' ? 'Nouveau' : p.badge}</div>` : ''}
+        ${p.old ? `<div class="product-badge" style="top:auto;bottom:14px;background:var(--terracotta)">−${Math.round((1-p.price/p.old)*100)}%</div>` : ''}
+        <div class="product-actions">
+          <button class="product-action-btn" onclick="event.stopPropagation();addToCart(${p.id})" title="Ajouter au panier">
+            <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </button>
+          <button class="product-action-btn" onclick="event.stopPropagation()" title="Wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+        <div class="product-add-overlay">
+          <button class="product-add-btn" onclick="event.stopPropagation();addToCart(${p.id})">
+            ${currentLang === 'fr' ? 'Ajouter au Panier' : 'Add to Cart'}
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${getCatLabel(p.cat)}</div>
+        <div class="product-name">${currentLang === 'en' ? p.nameEn : p.name}</div>
+        <div class="product-stars">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</div>
+        <div class="product-price">
+          <span class="price-current">${p.price}€</span>
+          ${p.old ? `<span class="price-old">${p.old}€</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeCards();
+}
+
+function getCatLabel(cat) {
+  const map = { bijoux:'Bijoux', bracelets:'Bracelets', colliers:'Colliers', sacs:'Sacs Artisanaux', decoration:'Décoration' };
+  return map[cat] || cat;
+}
+
+/* ─── FILTER ─── */
+document.getElementById('shop-filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(btn.dataset.filter);
+});
+
+function filterProducts(cat) {
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+  setTimeout(() => {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === cat);
+    });
+    renderProducts(cat);
+  }, 600);
+}
+
+/* ─── MODAL ─── */
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('modal-cat').textContent = getCatLabel(p.cat);
+  document.getElementById('modal-name').textContent = currentLang === 'en' ? p.nameEn : p.name;
+  document.getElementById('modal-price').textContent = p.price + '€' + (p.old ? ` / Ancien prix: ${p.old}€` : '');
+  document.getElementById('modal-desc').textContent = currentLang === 'en' ? p.descEn : p.desc;
+  document.getElementById('modal-img').src = p.imgs[0];
+  document.getElementById('modal-features').innerHTML = (p.features || []).map(f =>
+    `<div class="modal-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>${f}</div>`
+  ).join('');
+  document.getElementById('modal-thumbs').innerHTML = p.imgs.map((img,i) =>
+    `<div class="modal-thumb ${i===0?'active':''}" onclick="switchImg('${img}',this)"><img src="${img}" alt="" style="width:100%;height:100%;object-fit:cover"></div>`
+  ).join('');
+  document.getElementById('modal-cart-btn').onclick = () => { addToCart(id); closeModal(); };
+  document.getElementById('product-modal').classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function switchImg(src, el) {
+  document.getElementById('modal-img').src = src;
+  document.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('product-modal').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal-close').onclick = closeModal;
+document.getElementById('backdrop').onclick = () => { closeModal(); closeCart(); };
+
+/* ─── CART ─── */
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({...p, qty:1}); }
+  updateCartUI();
+  showToast(currentLang === 'fr' ? '✓ Ajouté au panier' : '✓ Added to cart');
+  openCartDrawer();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,c) => s+c.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  const total = cart.reduce((s,c) => s+c.price*c.qty, 0);
+  document.getElementById('cart-total').textContent = total + '€';
+  const cartItems = document.getElementById('cart-items');
+  const cartFooter = document.getElementById('cart-footer');
+  if (cart.length === 0) {
+    cartItems.innerHTML = `<div class="cart-empty"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><p>Votre panier est vide</p></div>`;
+    cartFooter.style.display = 'none';
+  } else {
+    cartItems.innerHTML = cart.map(c => `
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${c.img}" alt=""></div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${c.name}</div>
+          <div class="cart-item-price">${c.price}€ × ${c.qty}</div>
+          <div class="cart-item-remove" onclick="removeFromCart(${c.id})">Retirer</div>
+        </div>
+      </div>
+    `).join('');
+    cartFooter.style.display = 'block';
+  }
+}
+
+function openCartDrawer() {
+  document.getElementById('cart-drawer').classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('cart-toggle').onclick = () => {
+  const drawer = document.getElementById('cart-drawer');
+  if (drawer.classList.contains('open')) closeCart(); else openCartDrawer();
+};
+document.getElementById('cart-close').onclick = closeCart;
+
+/* ─── TOAST ─── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ─── NEWSLETTER ─── */
+function handleNewsletter() {
+  const email = document.getElementById('newsletter-email').value;
+  if (email && email.includes('@')) {
+    showToast(currentLang === 'fr' ? '✓ Inscription confirmée!' : '✓ Subscription confirmed!');
+    document.getElementById('newsletter-email').value = '';
+  }
+}
+
+/* ─── LANGUAGE SWITCHER ─── */
+document.querySelectorAll('[data-lang-switch]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentLang = btn.dataset.langSwitch;
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    // Update lang-btn active states
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.langSwitch === currentLang));
+    // Show/hide [data-lang] blocks
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      if (el.classList.contains('inline-lang')) {
+        el.classList.toggle('active', el.dataset.lang === currentLang);
+      } else {
+        el.style.display = el.dataset.lang === currentLang ? 'block' : 'none';
+      }
+    });
+    renderProducts();
+  });
+});
+
+/* ─── NAVBAR SCROLL ─── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ─── SCROLL ANIMATIONS ─── */
+function observeCards() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+}
+observeCards();
+
+/* ─── INIT ─── */
+renderProducts();
+
+// Initial lang display
+document.querySelectorAll('[data-lang]').forEach(el => {
+  if (el.classList.contains('inline-lang')) {
+    el.classList.toggle('active', el.dataset.lang === 'fr');
+  } else {
+    el.style.display = el.dataset.lang === 'fr' ? 'block' : 'none';
+  }
+});
+
+/* ─── MOBILE MENU ─── */
+document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+    links.style.position = '';
+  } else {
+    links.style.display = 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'fixed';
+    links.style.top = '90px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'var(--ivory)';
+    links.style.padding = '24px 40px';
+    links.style.boxShadow = 'var(--shadow-md)';
+    links.style.zIndex = '999';
+    links.style.gap = '20px';
+  }
+});
+
+/* ─── SMOOTH FILTER ANIMATION ─── */
+const style = document.createElement('style');
+style.textContent = `
+  .product-card { animation: cardIn 0.5s ease both; }
+  @keyframes cardIn { from { opacity:0; transform: scale(0.95) translateY(10px); } to { opacity:1; transform: scale(1) translateY(0); } }
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
